@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include ("partials/head.ejs") %>
+</head>
+
+<body>
+    <h1 class="bg-info text-white p-3 m-0">
+        The Solar System
+    </h1>
+
+    <%- include ("partials/nav.ejs") %>
+
+        <div class="container-fluid m-5 row">
+            <div class="card col">
+                <h2>
+                    <%= planet %>
+                </h2>
+                <%= planetInfo.def %>
+            </div>
+            <div class="card col">
+                <img src="<%= planetInfo.image %>" alt="Planet">
+            </div>
+        </div>
+</body>
+<%- include ("partials/footer.ejs") %>
+
+</html>

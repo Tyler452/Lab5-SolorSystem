@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include ("partials/head.ejs") %>
+</head>
+
+<body>
+    <h1 class="bg-info text-white p-3 m-0">
+        The Solar System
+    </h1>
+
+    <%- include ("partials/nav.ejs") %>
+
+        <section class="two-column">
+            <div class="panel">
+                <h2>
+                    <%= planet %>
+                </h2>
+                <p><%= planetInfo.description %></p>
+                <p><%= planetInfo.def %></p>
+
+                <p>
+                    Distance from Sun: <%= planetInfo.distanceFromSun %>
+                </p>
+                <p>
+                    Year Length: <%= planetInfo.yearLength %>
+                </p>
+                <p>
+                    One Earth Day: <%= planetInfo.oneEarthDay %>
+                </p>
+                <p>
+                    Moons: <%= planetInfo.moons %>
+                </p>
+                <p>
+                    <a href="<%= planetInfo.websiteLink %>" target="_blank">Learn More</a>
+                </p>
+                <p>
+                    Radius: <%= planetInfo.radius %>
+                </p>
+            </div>
+            <div class="panel">
+                <img class="feature-image" src="<%= planetInfo.image %>" alt="Planet">
+            </div>
+        </section>
+</body>
+<%- include ("partials/footer.ejs") %>
+
+</html>

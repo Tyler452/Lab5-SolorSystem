@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include ("partials/head.ejs") %>
+</head>
+
+<body>
+    <h1 class="bg-info text-white p-3 m-0">
+        The Solar System
+    </h1>
+    <%- include ("partials/nav.ejs") %>
+
+    <section class="two-column">
+        <div class="panel">
+            <h2>Home</h2>
+            <p>Explore every major body in our solar system, see NASA's Picture of the Day for <%= podDate || 'today' %>, and learn about small objects like asteroids and comets.</p>
+            <ul class="checklist">
+                <li>Navigation covers all planets plus Asteroids, Comets, and NASA POD.</li>
+                <li>Server keeps API keys hidden while gathering data.</li>
+                <li>Every view uses a simple two-column layout.</li>
+            </ul>
+        </div>
+        <div class="panel">
+            <% if (randomImage) { %>
+                <img class="feature-image" src="<%= randomImage %>" alt="Random Solar System image">
+            <% } else { %>
+                <div class="placeholder">Solar System image currently unavailable.</div>
+            <% } %>
+        </div>
+    </section>
+
+</body>
+    <%- include ("partials/footer.ejs") %>
+</html>

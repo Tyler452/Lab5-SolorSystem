@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include ("partials/head.ejs") %>
+</head>
+
+<body>
+     <h1 class="bg-info text-white p-3 m-0">
+        The Solar System
+    </h1>
+    <%- include ("partials/nav.ejs") %>
+
+    <section class="two-column">
+        <div class="panel">
+            <h2>NASA Picture of the Day</h2>
+            <p>Image date: <%= podDate %></p>
+            <% if (data) { %>
+                <h3><%= data.title %></h3>
+                <p><%= data.explanation %></p>
+            <% } else { %>
+                <p>NASA's API is currently unavailable. Please try again later.</p>
+            <% } %>
+        </div>
+        <div class="panel">
+            <% if (data && data.url) { %>
+                <img class="feature-image" src="<%= data.url %>" alt="NASA Picture of the Day">
+            <% } else { %>
+                <div class="placeholder">No image available.</div>
+            <% } %>
+        </div>
+    </section>
+</body>
+</html>
